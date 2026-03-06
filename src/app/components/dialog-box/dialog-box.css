@@ -1,0 +1,15 @@
+.mat-mdc-dialog-actions {
+  justify-content: space-between;
+}
+
+.cancel-button {
+  background-color: rgba(218, 218, 215, 0.681);
+  color: rgb(39, 0, 145);
+  border-radius: 6px;
+}
+
+.confirm-button {
+  background-color: rgb(234, 234, 75);
+  color: rgb(39, 0, 145);
+  border-radius: 6px;
+}

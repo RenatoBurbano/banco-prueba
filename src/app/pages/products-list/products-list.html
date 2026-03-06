@@ -1,0 +1,71 @@
+<div class="app-products-list">
+  <div class="content">
+    <div class="title">
+      <img src="../../../assets/icons/money.png" style="width: 20px; height: 20px" />
+      <h4>BANCO</h4>
+    </div>
+    <div>
+      <div class="row-elements">
+        <input type="text" [formControl]="searchControl" placeholder="Search..." />
+        <button class="add-button" matButton="filled" (click)="addProduct()">Agregar</button>
+      </div>
+      <table mat-table [dataSource]="productsList" class="mat-elevation-z8">
+        <ng-container matColumnDef="logo">
+          <th mat-header-cell *matHeaderCellDef>Logo</th>
+          <td mat-cell *matCellDef="let element">{{ element.logo }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="name">
+          <th mat-header-cell *matHeaderCellDef>Nombre del producto</th>
+          <td mat-cell *matCellDef="let element">{{ element.name }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="description">
+          <th mat-header-cell *matHeaderCellDef>Description</th>
+          <td mat-cell *matCellDef="let element">{{ element.description }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="date_release">
+          <th mat-header-cell *matHeaderCellDef>Fecha de liberación</th>
+          <td mat-cell *matCellDef="let element">{{ element.date_release }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="date_revision">
+          <th mat-header-cell *matHeaderCellDef>Fecha de reestructuración</th>
+          <td mat-cell *matCellDef="let element">{{ element.date_revision }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="actions">
+          <th mat-header-cell *matHeaderCellDef></th>
+          <td mat-cell *matCellDef="let row">
+            <button mat-icon-button [matMenuTriggerFor]="menu" [matMenuTriggerData]="{ row: row }">
+              <mat-icon>more_vert</mat-icon>
+            </button>
+          </td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+      </table>
+      <div class="row-elements">
+        <span>{{ pageSize }} Resultados</span>
+        <mat-select [formControl]="pageSizeControl" (selectionChange)="pageSizeChangeEvent($event)">
+          @for (size of pageSizeList; track size) {
+            <mat-option [value]="size.value">{{ size.viewValue }}</mat-option>
+          }
+        </mat-select>
+      </div>
+    </div>
+  </div>
+</div>
+
+<mat-menu #menu="matMenu" class="customize-menu">
+  <ng-template matMenuContent let-row="row">
+    <button mat-menu-item (click)="modifyProduct(row)">
+      <span>Modificar</span>
+    </button>
+    <button mat-menu-item (click)="deleteProduct(row)">
+      <span>Eliminar</span>
+    </button>
+  </ng-template>
+</mat-menu>

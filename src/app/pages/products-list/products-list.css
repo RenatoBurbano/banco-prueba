@@ -1,0 +1,50 @@
+.app-products-list {
+  margin: 40px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  .content {
+    width: 70%;
+  }
+
+  .title {
+    margin: 20px 0px;
+    gap: 10px;
+    display: flex;
+    justify-content: center;
+    color: rgb(39, 0, 145);
+  }
+
+  .row-elements {
+    margin: 20px 0px;
+    display: flex;
+    justify-content: space-between;
+    vertical-align: middle;
+  }
+
+  .add-button {
+    background-color: rgb(234, 234, 75);
+    color: rgb(39, 0, 145);
+    border-radius: 6px;
+  }
+
+  mat-select {
+    width: auto;
+    border: 1px solid #000;
+    padding: 4px 20px;
+    gap: 10px;
+  }
+
+  input {
+    padding-left: 20px;
+  }
+
+  th {
+    font-weight: bold;
+  }
+
+  mat-menu {
+    background-color: 'red' !important;
+  }
+}

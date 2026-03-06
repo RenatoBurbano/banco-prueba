@@ -1,0 +1,64 @@
+.app-product {
+  margin: 40px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  .content {
+    width: 50%;
+  }
+
+  .title {
+    margin: 20px 0px;
+    gap: 10px;
+    display: flex;
+    justify-content: center;
+    color: rgb(39, 0, 145);
+  }
+
+  form {
+    margin: 40px;
+  }
+
+  .footer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 60px;
+  }
+
+  .reset {
+    background-color: rgba(218, 218, 215, 0.681);
+    color: rgb(39, 0, 145);
+    border-radius: 6px;
+  }
+
+  .save {
+    background-color: rgb(234, 234, 75);
+    color: rgb(39, 0, 145);
+    border-radius: 6px;
+  }
+
+  .form-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 30px;
+    height: auto;
+  }
+  .form-column {
+    display: inline-grid;
+    gap: 5px;
+    width: 225px;
+  }
+
+  input {
+    height: 30px;
+    padding-left: 10px;
+  }
+
+  .error-message {
+    span {
+      color: rgba(185, 41, 41, 0.91);
+    }
+  }
+}

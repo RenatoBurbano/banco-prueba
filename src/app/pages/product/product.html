@@ -1,0 +1,78 @@
+<div class="app-product">
+  <div class="content">
+    <div class="title">
+      <img src="../../../assets/icons/money.png" style="width: 20px; height: 20px" />
+      <h4>BANCO</h4>
+    </div>
+    <mat-divider></mat-divider>
+    <form [formGroup]="productForm">
+      <div class="form-row">
+        <div class="form-column">
+          Id
+          <input type="text" formControlName="id" required />
+          <div *ngIf="id.invalid && id.touched" class="error-message">
+            <span *ngIf="id.hasError('required')">Id no válido!</span>
+            <span *ngIf="id.hasError('minlength')">Id debe tener mas de 3 caracteres!</span>
+            <span *ngIf="id.hasError('maxlength')">Id no debe tener más de 10 caracteres!</span>
+          </div>
+        </div>
+        <div class="form-column">
+          Nombre
+          <input type="text" formControlName="name" required />
+          <div *ngIf="name.invalid && name.touched" class="error-message">
+            <span *ngIf="name.hasError('required')">Nombre es un campo necesario!</span>
+            <span *ngIf="name.hasError('minlength')">Nombre debe tener mas de 5 caracteres!</span>
+            <span *ngIf="name.hasError('maxlength')"
+              >Nombre no debe tener más de 100 caracteres!</span
+            >
+          </div>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-column">
+          Descripción
+          <input type="text" formControlName="description" required />
+          <div *ngIf="description.invalid && description.touched" class="error-message">
+            <span *ngIf="description.hasError('required')">Descripción es un campo necesario!</span>
+            <span *ngIf="description.hasError('minlength')"
+              >Descripción debe tener mas de 10 caracteres!</span
+            >
+            <span *ngIf="description.hasError('maxlength')"
+              >Descripción no debe tener más de 200 caracteres!</span
+            >
+          </div>
+        </div>
+        <div class="form-column">
+          Logo
+          <input type="text" formControlName="logo" required />
+          <div *ngIf="logo.invalid && logo.touched" class="error-message">
+            <span *ngIf="logo.hasError('required')">Logo es un campo necesario!</span>
+          </div>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-column">
+          Fecha Liberación
+          <input
+            type="date"
+            formControlName="date_release"
+            (change)="onDateReleaseChange($event)"
+          />
+        </div>
+        <div class="form-column">
+          Fecha Revisión
+          <input type="date" formControlName="date_revision" [min]="today" />
+          <div *ngIf="logo.invalid && logo.touched">
+            <span *ngIf="logo.hasError('invalidDate')">No puede ser menor a la fecha actual!</span>
+          </div>
+        </div>
+      </div>
+    </form>
+    <div class="footer">
+      <button matButton class="reset" (click)="resetForm()">Reiniciar</button>
+      <button matButton class="save" (click)="saveProduct()" [disabled]="!productForm.valid">
+        Enviar
+      </button>
+    </div>
+  </div>
+</div>
